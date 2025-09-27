@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Anis</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+
+    <div class="custom-cursor-outer"></div>
+    <div class="custom-cursor-inner"></div>
+
+    <div class="animated-background"></div>
+
+    <button id="theme-toggle" class="theme-toggle">
+        <i class="fas fa-sun"></i>
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo">ANIS DHIYA 👋</a>
+            <nav class="navbar">
+                <ul class="nav-menu">
+                    <li><a href="#profil">Profil</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#sertifikat">Sertifikat</a></li>
+                    <li><a href="#pengalaman">Pengalaman</a></li>
+                </ul>
+                <div class="flip-card-container" id="lets-talk-button">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front"><a href="#contact" class="btn btn-primary">Let's Talk</a></div>
+                        <div class="flip-card-back"><a href="#contact" class="btn btn-primary-flip">Kontak Saya!</a></div>
+                    </div>
+                </div>
+            </nav>
+            <button class="hamburger"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <main>
+        <section id="profil" class="hero">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <h1><span id="typing-effect"></span></h1>
+                    <p>Perjalanan karier saya dimulai dari bangku SMA jurusan IPA, yang mengasah kemampuan saya dalam berpikir logis dan teliti. Saya adalah seorang yang penuh semangat, cepat belajar, dan selalu antusias menghadapi tantangan baru.</p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary">Hire Me</a>
+                        <a href="#" class="btn btn-secondary">Download CV</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="images/foto anis.jpeg" alt="Foto Profil Anis">
+                </div>
+            </div>
+            <a href="#about" class="scroll-down"><i class="fas fa-arrow-down"></i></a>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container about-content">
+                <div class="about-image" data-aos="fade-right">
+                    <img src="images/foto anis.jpeg" alt="Foto tentang saya">
+                </div>
+                <div class="about-text" data-aos="fade-left">
+                    <h2>About Me?</h2>
+                    <p>Pengalaman telah membawa saya dari dunia industri garmen yang membutuhkan ketelitian tinggi, hingga ke industri F&B yang dinamis sebagai seorang barista. Di setiap langkah, saya selalu fokus untuk memberikan hasil terbaik dan bertumbuh, baik secara personal maupun profesional.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="skills-section">
+            <div class="container">
+                <h2>Keahlian Utama</h2>
+                <div class="timeline">
+                    <div class="timeline-item" data-aos="fade-up">
+                        <div class="timeline-content">
+                            <div class="timeline-icon"><i class="fas fa-check-circle"></i></div>
+                            <h3>Quality Control</h3>
+                            <p>Memiliki ketelitian tinggi untuk memastikan setiap produk memenuhi standar kualitas tertinggi.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-aos="fade-up">
+                        <div class="timeline-content">
+                            <div class="timeline-icon"><i class="fas fa-users"></i></div>
+                            <h3>Pelayanan Pelanggan</h3>
+                            <p>Mampu memberikan pelayanan yang ramah dan solutif untuk meningkatkan kepuasan pelanggan.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-aos="fade-up">
+                        <div class="timeline-content">
+                            <div class="timeline-icon"><i class="fas fa-handshake"></i></div>
+                            <h3>Kerja Sama Tim</h3>
+                            <p>Dapat berkolaborasi secara efektif dalam tim untuk mencapai tujuan bersama.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-aos="fade-up">
+                        <div class="timeline-content">
+                            <div class="timeline-icon"><i class="fas fa-bolt"></i></div>
+                            <h3>Adaptasi Cepat</h3>
+                            <p>Seorang pembelajar yang cepat dan mampu beradaptasi dengan lingkungan kerja yang dinamis.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sertifikat" class="works">
+            <div class="container">
+                <h2>Sertifikat & Pencapaian</h2>
+                <div class="certificate-container">
+                    <div class="certificate-card" data-aos="fade-up">
+                        <div class="card-icon"><i class="fas fa-coffee"></i></div>
+                        <h3>Pelatihan Barista Profesional</h3>
+                        <p>Menyelesaikan program intensif mengenai teknik penyeduhan kopi, latte art, dan manajemen operasional kafe di Cotti Coffee.</p>
+                        <a href="#" target="_blank" class="btn btn-secondary">Lihat Sertifikat</a>
+                    </div>
+                    <div class="certificate-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card-icon"><i class="fas fa-award"></i></div>
+                        <h3>Karyawan Teladan</h3>
+                        <p>Mendapatkan penghargaan sebagai karyawan dengan ketelitian dan efisiensi kerja tertinggi di PT Tainan Garment.</p>
+                        <a href="#" target="_blank" class="btn btn-secondary">Lihat Penghargaan</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="pengalaman" class="experience">
+            <div class="container">
+                <h2>Perjalanan & Pengalaman</h2>
+                <div class="timeline">
+                    <div class="timeline-item" data-aos="fade-up">
+                        <div class="timeline-content">
+                            <div class="timeline-icon"><i class="fas fa-mug-hot"></i></div>
+                            <h3>Barista</h3>
+                            <h4>Cotti Coffee</h4>
+                            <p>Meracik berbagai jenis minuman kopi dan non-kopi, memberikan pelayanan pelanggan yang ramah, serta menjaga kebersihan dan standar kualitas outlet.</p>
+                        </div>
+                    </div>
+                     <div class="timeline-item" data-aos="fade-up">
+                        <div class="timeline-content">
+                            <div class="timeline-icon"><i class="fas fa-cut"></i></div>
+                            <h3>Quality Control</h3>
+                            <h4>PT Tainan Garment</h4>
+                            <p>Bertanggung jawab untuk memastikan setiap produk garmen bebas dari sisa benang dan cacat jahitan, menuntut ketelitian tinggi dan konsistensi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <div class="container contact-content" data-aos="zoom-in">
+                <div class="contact-text">
+                    <h2>Let's Talk?</h2>
+                </div>
+                <form class="contact-form" action="https://formspree.io/f/xvgwzajw" method="POST">
+                    <input type="text" name="name" placeholder="Nama Anda" required>
+                    <input type="email" name="email" placeholder="Email Anda" required>
+                    <textarea name="message" placeholder="Pesan Anda" required></textarea>
+                    <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+            <p>&copy; 2025 Anis Portofolio - All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>

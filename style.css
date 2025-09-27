@@ -1,0 +1,258 @@
+/* --- Konfigurasi Awal & Variabel Warna --- */
+:root {
+    --primary-color-dark: #A67B5B; /* Coklat Kopi */
+    --secondary-color-dark: #D4A98A;
+    --bg-color-dark: #211f1e;
+    --surface-color-dark: #2f2c2b;
+    --text-color-dark: #cccccc;
+    --heading-color-dark: #f5f5f5;
+
+    --primary-color-light: #8C5B3F;
+    --secondary-color-light: #C39878;
+    --bg-color-light: #fdfaf6;
+    --surface-color-light: #ffffff;
+    --text-color-light: #444444;
+    --heading-color-light: #1a1a1a;
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Lato', sans-serif;
+    --transition-speed: 0.4s;
+}
+
+/* --- Pengaturan Dasar --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: var(--font-body);
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+    overflow-x: hidden;
+    cursor: none;
+    background-color: var(--bg-color-dark);
+}
+body.light-mode { background-color: var(--bg-color-light); }
+
+/* --- Kursor Kustom --- */
+.custom-cursor-outer { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 30px; 
+    height: 30px; 
+    border: 2px solid var(--primary-color-dark); 
+    border-radius: 50%; 
+    pointer-events: none; 
+    z-index: 9999; 
+    transition: width 0.2s, height 0.2s, border-color 0.2s; 
+}
+.custom-cursor-inner { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 5px; 
+    height: 5px; 
+    background-color: var(--primary-color-dark); 
+    border-radius: 50%; 
+    pointer-events: none; 
+    z-index: 9999; 
+}
+.light-mode .custom-cursor-outer, .light-mode .custom-cursor-inner { border-color: var(--primary-color-light); }
+.light-mode .custom-cursor-inner { background-color: var(--primary-color-light); }
+.custom-cursor-outer.grow { width: 50px; height: 50px; border-color: var(--secondary-color-dark); }
+.custom-cursor-inner.grow { transform: translate(-50%, -50%) scale(0); }
+
+/* --- Background Animasi --- */
+.animated-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+}
+.animated-background::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 15% 25%, rgba(255, 255, 255, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(255, 255, 255, 0.07) 0%, transparent 60%);
+    background-size: 200% 200%;
+    animation: animateSmoke 80s linear infinite;
+    filter: blur(15px);
+}
+.light-mode .animated-background::before {
+    background: 
+        radial-gradient(circle at 15% 25%, rgba(0, 0, 0, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(0, 0, 0, 0.05) 0%, transparent 50%);
+}
+@keyframes animateSmoke {
+    0% { background-position: 0% 0%; opacity: 0.3; }
+    50% { background-position: 100% 100%; opacity: 0.5; }
+    100% { background-position: 0% 0%; opacity: 0.3; }
+}
+
+/* --- Tombol Tema --- */
+.theme-toggle {
+    position: fixed;
+    top: 25px;
+    right: 30px;
+    background-color: var(--surface-color-dark);
+    color: var(--text-color-dark);
+    border: 1px solid transparent;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: none;
+    z-index: 1001;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.light-mode .theme-toggle {
+    background-color: var(--surface-color-light);
+    color: var(--text-color-light);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-color: #eee;
+}
+.theme-toggle:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+.theme-toggle .fa-sun { display: none; }
+.theme-toggle .fa-moon { display: block; }
+.light-mode .theme-toggle .fa-sun { display: block; }
+.light-mode .theme-toggle .fa-moon { display: none; }
+
+/* --- Tema & Container --- */
+body.dark-mode { color: var(--text-color-dark); }
+body.light-mode { color: var(--text-color-light); }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* --- Header & Navigasi --- */
+.header { position: fixed; width: 100%; top: 0; left: 0; z-index: 1000; padding: 15px 0; background: transparent; transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out; }
+.header.scrolled { background-color: rgba(41, 38, 37, 0.85); backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+.light-mode .header.scrolled { background-color: rgba(253, 250, 246, 0.85); }
+.header .container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-family: var(--font-heading); font-weight: 700; font-size: 1.8rem; text-decoration: none; color: var(--heading-color-dark); }
+.light-mode .logo { color: var(--heading-color-light); }
+.navbar { display: flex; align-items: center; gap: 30px; }
+.nav-menu { list-style: none; display: flex; align-items: center; gap: 35px; margin: 0; padding: 0; }
+.nav-menu a { text-decoration: none; color: var(--text-color-dark); font-weight: 700; transition: color var(--transition-speed); font-size: 0.95rem; }
+.light-mode .nav-menu a { color: var(--text-color-light); }
+.nav-menu a:hover { color: var(--primary-color-dark); }
+.light-mode .nav-menu a:hover { color: var(--primary-color-light); }
+.hamburger { display: none; }
+
+/* --- Tombol & Flip Card --- */
+.btn { display: inline-block; padding: 12px 30px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: all var(--transition-speed) ease; position: relative; overflow: hidden; z-index: 1; border: 2px solid transparent; text-align: center; }
+.btn-primary, .btn-primary-flip { background-color: var(--primary-color-dark); color: #fff; border-color: var(--primary-color-dark); }
+.btn-primary:hover { background-color: transparent; color: var(--primary-color-dark); }
+.light-mode .btn-primary { background-color: var(--primary-color-light); border-color: var(--primary-color-light); }
+.light-mode .btn-primary:hover { background-color: transparent; color: var(--primary-color-light); }
+.btn-secondary { border: 2px solid var(--primary-color-dark); color: var(--primary-color-dark); background-color: transparent; }
+.btn-secondary:hover { background-color: var(--primary-color-dark); color: #fff; }
+.light-mode .btn-secondary { border-color: var(--primary-color-light); color: var(--primary-color-light); }
+.light-mode .btn-secondary:hover { background-color: var(--primary-color-light); color: #fff; }
+.flip-card-container { background-color: transparent; width: 140px; height: 48px; perspective: 1000px; cursor: pointer; }
+.flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.7s; transform-style: preserve-3d; }
+.flip-card-container.active .flip-card-inner { transform: rotateX(180deg); }
+.flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; }
+.flip-card-back { transform: rotateX(180deg); }
+.btn-primary-flip { background-color: var(--secondary-color-dark); border-color: var(--secondary-color-dark); }
+.light-mode .btn-primary-flip { background-color: var(--secondary-color-light); border-color: var(--secondary-color-light); }
+
+/* --- Hero & Efek Mengetik --- */
+.hero { min-height: 100vh; display: flex; align-items: center; padding-top: 100px; position: relative; }
+.hero-content { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+.hero-text h1 { font-family: var(--font-heading); font-size: 3.8rem; font-weight: 700; color: var(--heading-color-dark); line-height: 1.2; margin-bottom: 20px; min-height: 120px; }
+.typed-cursor { color: var(--primary-color-dark); font-size: 3.8rem; animation: typed-blink 0.7s infinite; }
+@keyframes typed-blink { 50% { opacity: 0; } }
+.light-mode .hero-text h1 { color: var(--heading-color-light); }
+.light-mode .typed-cursor { color: var(--primary-color-light); }
+.hero-text p { font-size: 1.1rem; margin-bottom: 30px; max-width: 500px; line-height: 1.7; }
+.hero-buttons { display: flex; gap: 20px; }
+.hero-image img { width: 350px; height: 350px; object-fit: cover; border-radius: 50%; border: 5px solid var(--surface-color-dark); box-shadow: 0 0 30px rgba(0,0,0,0.3); }
+.light-mode .hero-image img { border-color: var(--surface-color-light); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+.scroll-down { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); font-size: 1.5rem; color: var(--text-color-dark); animation: bounce 2s infinite; }
+@keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-15px); } 60% { transform: translateY(-10px); } }
+
+/* --- Sections --- */
+section { padding: 120px 0; position: relative; }
+section h2 { font-family: var(--font-heading); text-align: center; font-size: 3rem; margin-bottom: 60px; color: var(--heading-color-dark); }
+.light-mode section h2 { color: var(--heading-color-light); }
+
+.about-content { display: flex; align-items: center; gap: 50px; }
+.about-image img { max-width: 400px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+.about-text p { margin-bottom: 30px; line-height: 1.8; }
+
+.skills-section { background-color: var(--surface-color-dark); }
+.light-mode .skills-section { background-color: #f9f9f9; }
+
+.certificate-container { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.certificate-card { background: var(--surface-color-dark); padding: 40px; border-radius: 20px; text-align: center; transition: all var(--transition-speed) ease; border: 1px solid transparent; }
+.light-mode .certificate-card { background: var(--surface-color-light); box-shadow: 0 5px 25px rgba(0,0,0,0.05); }
+.certificate-card:hover { transform: translateY(-10px); border-color: var(--primary-color-dark); }
+.light-mode .certificate-card:hover { border-color: var(--primary-color-light); }
+.card-icon { font-size: 3rem; color: var(--primary-color-dark); margin-bottom: 20px; }
+.light-mode .card-icon { color: var(--primary-color-light); }
+.certificate-card h3 { font-family: var(--font-heading); font-size: 1.5rem; color: var(--heading-color-dark); margin-bottom: 15px; }
+.light-mode .certificate-card h3 { color: var(--heading-color-light); }
+.certificate-card p { line-height: 1.7; margin-bottom: 30px; }
+.light-mode .certificate-card p { color: var(--text-color-light); }
+
+/* --- Timeline (Untuk Skills & Pengalaman) --- */
+.experience { background-color: var(--surface-color-dark); }
+.light-mode .experience { background-color: #f9f9f9; }
+.timeline { position: relative; max-width: 800px; margin: 0 auto; }
+.timeline::before { content: ''; position: absolute; width: 4px; background-color: var(--bg-color-dark); top: 0; bottom: 0; left: 18px; margin-left: -2px; }
+.light-mode .timeline::before { background-color: #eee; }
+.timeline::after { content: ''; position: absolute; width: 4px; background-color: var(--primary-color-dark); top: 0; bottom: 0; left: 18px; margin-left: -2px; transform: scaleY(var(--timeline-progress, 0)); transform-origin: top; transition: transform 0.3s ease-out; }
+.light-mode .timeline::after { background-color: var(--primary-color-light); }
+.timeline-item { position: relative; padding: 20px 0 40px 60px; }
+.timeline-item::before { content: ''; position: absolute; width: 20px; height: 20px; left: 8px; background-color: var(--bg-color-dark); border: 4px solid var(--primary-color-dark); top: 20px; border-radius: 50%; z-index: 1; }
+.light-mode .timeline-item::before { background-color: var(--bg-color-light); border-color: var(--primary-color-light); }
+.timeline-content { padding: 30px; background-color: var(--bg-color-dark); position: relative; border-radius: 15px; }
+.light-mode .timeline-content { background-color: var(--surface-color-light); box-shadow: 0 5px 25px rgba(0,0,0,0.05); }
+.timeline-icon { position: absolute; top: 20px; right: 20px; font-size: 2rem; color: var(--primary-color-dark); opacity: 0.2; }
+.light-mode .timeline-icon { color: var(--primary-color-light); }
+.timeline-content h3 { font-family: var(--font-heading); color: var(--heading-color-dark); font-size: 1.5rem; margin-bottom: 10px; }
+.light-mode .timeline-content h3 { color: var(--heading-color-light); }
+.timeline-content h4 { color: var(--secondary-color-dark); margin-bottom: 10px; font-style: italic; }
+.light-mode .timeline-content h4 { color: var(--secondary-color-light); }
+.timeline-content p { line-height: 1.7; }
+.light-mode .timeline-content p { color: var(--text-color-light); }
+
+
+/* --- Kontak, Footer & Responsif --- */
+.contact-content { max-width: 800px; margin: 0 auto; text-align: center; }
+.contact-form { display: flex; flex-direction: column; gap: 20px; }
+.contact-form input, .contact-form textarea { padding: 15px; border-radius: 10px; border: 1px solid var(--surface-color-dark); background: transparent; color: var(--text-color-dark); font-family: var(--font-body); }
+.light-mode .contact-form input, .light-mode .contact-form textarea { border-color: #ccc; color: var(--text-color-light); }
+.footer { padding: 40px 0; text-align: center; background-color: #1a1817; }
+.social-icons { margin-bottom: 20px; }
+.social-icons a { font-size: 1.5rem; margin: 0 15px; color: var(--text-color-dark); transition: color var(--transition-speed); }
+.social-icons a:hover { color: var(--primary-color-dark); }
+
+/* --- Tampilan Smartphone --- */
+@media (max-width: 768px) {
+    body { cursor: auto; }
+    .custom-cursor-outer, .custom-cursor-inner { display: none; }
+    .theme-toggle { top: 15px; right: 70px; }
+    .navbar { display: block; }
+    .nav-menu { position: fixed; left: -100%; top: 0; flex-direction: column; background-color: var(--surface-color-dark); width: 100%; height: 100vh; justify-content: center; transition: left 0.4s ease-in-out; }
+    .nav-menu.active { left: 0; }
+    .flip-card-container { display: none; }
+    .hamburger { display: block; position: absolute; top: 15px; right: 20px; font-size: 1.5rem; background: none; border: none; color: var(--heading-color-dark); cursor: pointer; z-index: 1001; }
+    .hero-content, .about-content { flex-direction: column-reverse; text-align: center; }
+    .about-content { flex-direction: column; }
+    .hero-text h1 { font-size: 2.8rem; min-height: 100px; }
+    .hero-image img { width: 250px; height: 250px; }
+    .about-image img { max-width: 280px; }
+    .hero-buttons { justify-content: center; }
+    .certificate-container { grid-template-columns: 1fr; }
+}
